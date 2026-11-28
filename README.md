@@ -276,6 +276,9 @@ Explore the TurboOverlay interface and its monitoring features.
 - **Performance Tab:**
   - Tap **Boost** for instant performance optimization.
   - Enable **PM Mode (Performance Per Minute)** to reapply the configured ADB performance tweaks every 60 seconds while gaming.
+**Performance Controls Disclaimer:**
+The Boost and PM Mode features execute configured system-level performance commands through Shizuku. Their actual effects depend on device hardware, Android version, manufacturer restrictions, and system configuration.
+TurboOverlay does not guarantee a specific performance improvement, FPS increase, or elimination of game lag. These controls do not replace Android's built-in thermal management or device safety mechanisms.
 - **Hide Panel:** Tap the minimize icon or swipe towards the screen edge to collapse the dashboard.
 
 ### 4. Stop the Service
