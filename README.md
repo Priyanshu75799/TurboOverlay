@@ -297,14 +297,16 @@ app/build/outputs/apk/
 
 ---
 
+
 ## Technical Architecture
 
 - **Language:** Kotlin 2.1.0
 - **Build System:** Android Gradle Plugin (AGP) 8.13.2 with Gradle Wrapper 9.4.1 and Kotlin DSL (`build.gradle.kts`)
-- **Minimum SDK:** 29 (Android 10)
-- **Target SDK:** 36 (Android 16)
+- **Minimum SDK (`minSdk`):** 26 (Android 8.0 Oreo)
+- **Compile SDK (`compileSdk`):** 35 (Android 15)
+- **Target SDK (`targetSdk`):** 35 (Android 15)
 - **Privilege & IPC:** Shizuku API 13.1.5 with custom AIDL service (`IPrivilegedShellService.aidl`)
-- **UI & Graphics:** Material Design 3, View Binding, and custom Canvas `GraphView`
+- **UI & Graphics:** Material Design 3, View Binding, and custom Canvas GraphView
 
 ---
 
