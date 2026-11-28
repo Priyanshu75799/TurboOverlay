@@ -183,6 +183,7 @@ TurboOverlay includes a built-in Game Launcher that allows users to select their
 - **Installed App Visibility:** The app uses `QUERY_ALL_PACKAGES` to discover installed applications for the Game Launcher.
 - **User-Controlled Selection:** Users choose which games and applications appear in their launcher.
 - **Launch Behaviour:** Selecting a saved game or application launches it and can automatically start the overlay monitoring service and configured performance boost.
+- **Saved App Selection:** Selected games and applications remain saved when TurboOverlay is closed and reopened, so users do not need to select them again each time.
 - **Removal:** Users can remove previously selected applications through the (+) selection dialog.
 - **Game File Integrity:** TurboOverlay is not designed to modify, replace, delete, or patch selected games' installation files or game data.
 
@@ -346,4 +347,4 @@ If you find TurboOverlay useful, consider giving the repository a ⭐ on GitHub!
 
 ---
 
-**TurboOverlay: Know Your Device. Monitor Every Match.**
+**TurboOverlay: Know Your Device. Monitor Every Match.**
