@@ -169,21 +169,37 @@ TurboOverlay is designed to perform its monitoring and optimization operations l
 
 ### Privacy Overview
 
-- **No Android INTERNET Permission Declared:** The app manifest does not request `android.permission.INTERNET`. However, the Network tab executes an ICMP ping command (`ping -c 1 -w 1 8.8.8.8`) through the Shizuku shell service. Therefore, the ping feature may communicate with an external network when active.   Network traffic statistics are read locally from `/proc/net/dev`.
+
+- **Network Access & Ping:** TurboOverlay does not declare the Android `INTERNET` permission in its manifest. However, its Network tab executes an ICMP ping command (`ping -c 1 -w 1 8.8.8.8`) through the Shizuku shell service when the ping feature is used. This command attempts to communicate with Google's public DNS server to measure network latency. Network traffic statistics are read locally from `/proc/net/dev`.
 - **Local Device Monitoring:** CPU, battery, and other device metrics are processed locally.
-- **No Remote Analytics Claimed:** TurboOverlay is not designed around remote analytics or user-tracking services.
+- **Analytics & Tracking:** TurboOverlay is not designed to collect or transmit personal usage analytics or user-tracking data to a developer-controlled server. This statement describes the app's intended functionality and should not be interpreted as a guarantee about third-party libraries, Android system services, or network-level activity.
 - **Shizuku Integration:** Privileged shell operations are performed through Shizuku after the user grants permission.
+
+
+### Game Launcher & App Selection
+
+TurboOverlay includes a built-in Game Launcher that allows users to select their preferred games and applications.
+
+- **Installed App Visibility:** The app uses `QUERY_ALL_PACKAGES` to discover installed applications for the Game Launcher.
+- **User-Controlled Selection:** Users choose which games and applications appear in their launcher.
+- **Launch Behaviour:** Selecting a saved game or application launches it and can automatically start the overlay monitoring service and configured performance boost.
+- **Removal:** Users can remove previously selected applications through the (+) selection dialog.
+- **Game File Integrity:** TurboOverlay is not designed to modify, replace, delete, or patch selected games' installation files or game data.
+
+The Game Launcher is intended to provide convenient access to user-selected applications. App visibility is used for this functionality.
 
 ### Why Does TurboOverlay Request These Permissions?
 
+
 | Permission | Purpose |
 |---|---|
-| `SYSTEM_ALERT_WINDOW` | Displays the floating monitoring overlay above other apps. |
-| `QUERY_ALL_PACKAGES` | Supports visibility of installed applications for the built-in game launcher. |
-| `FOREGROUND_SERVICE` | Allows the monitoring service to run as a foreground service. |
-| `FOREGROUND_SERVICE_SPECIAL_USE` | Declares the special-use foreground service type for the overlay. |
-| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Supports the app's request for exemption from battery optimization. |
-| `moe.shizuku.manager.permission.API_V23` | Integrates with Shizuku for privileged operations. |
+| `SYSTEM_ALERT_WINDOW` | Allows TurboOverlay to display its floating monitoring interface above other apps and games. |
+| `QUERY_ALL_PACKAGES` | Allows the built-in Game Launcher to discover installed applications so users can select their preferred games and apps. |
+| `FOREGROUND_SERVICE` | Allows the monitoring service to run as a foreground service with an ongoing notification. |
+| `FOREGROUND_SERVICE_SPECIAL_USE` | Declares the special-use foreground service permission required for the app's overlay-related foreground service functionality. |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Allows TurboOverlay to request exemption from Android battery optimization to support its background monitoring functionality. |
+| `moe.shizuku.manager.permission.API_V23` | Allows TurboOverlay to integrate with Shizuku for privileged shell operations after the user grants permission. |
+
 
 TurboOverlay does not require root access. Shizuku must be running, and the user must explicitly grant the required permission before privileged operations can be performed.
 
@@ -310,11 +326,12 @@ app/build/outputs/apk/
 
 ---
 
+
 ## License
 
-This project is open-source under the **Apache License 2.0**.
+TurboOverlay is licensed under the Apache License, Version 2.0.
 
-See [LICENSE](LICENSE) for details.
+See the [LICENSE](LICENSE) file for the complete license terms.
 
 ---
 
